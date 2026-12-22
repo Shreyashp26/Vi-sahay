@@ -3,10 +3,15 @@ require_once __DIR__ . '/vendor/autoload.php';
 
 use Twilio\Rest\Client;
 
-$accountSid = 'AC11c1048e2f8c3d9514ae4242721560e0';
-$authToken = '6e319d0ae08e0d2c5a43c16c3050953e';
-$twilioNumber = '+14406893437';
-$toNumber = '+918104760633';
+$accountSid = getenv('TWILIO_ACCOUNT_SID');
+$authToken = getenv('TWILIO_AUTH_TOKEN');
+$twilioNumber = getenv('TWILIO_FROM_NUMBER');
+$toNumber = getenv('TWILIO_TO_NUMBER');
+
+if (!$accountSid || !$authToken || !$twilioNumber || !$toNumber) {
+    http_response_code(500);
+    exit('Twilio is not configured. Set TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER and TWILIO_TO_NUMBER.');
+}
 
 $name = $_POST['name'];
 $number = $_POST['number'];
